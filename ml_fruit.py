@@ -1,11 +1,14 @@
 import math
 train = [
     ((150, 7.0), "apple"),
-    ((120, 4.0), "banana"),
-    ((140, 4.5), "banana"),
-    ((170, 7.5), "apple")
+    ((170, 7.4), "apple"),
+    ((140, 6.8), "apple"),
+    ((110, 4.0), "banana"),
+    ((120, 3.8), "banana"),
+    ((105, 4.2), "banana")
 ]
 def predict(item):
+    """Copy the label of the closest training example."""
     nearest = min(train, key=lambda example: math.dist(example[0], item))
     return nearest[1]
 test = [
@@ -16,8 +19,6 @@ test = [
 correct = 0
 for features, real in test:
     guess = predict(features)
-    print("Predicted:", guess, "Actual:", real)
-    if guess == real:
-        correct += 1
-accuracy = correct / len(test) * 100
-print("Accuracy:", accuracy, "%")
+    correct += guess == real
+    print(features, "guess:", guess, "| real:", real)
+print("Score:", correct, "of", len(test))
